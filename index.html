@@ -1,485 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mageshwaran — Full-Stack Developer & B.Sc Graduate (83%, St. Joseph's College). Portfolio showcasing PHP, JavaScript, HTML, CSS, Python, Go, XAMPP, and MySQL projects.">
-  <meta name="theme-color" content="#08090c">
-  <title>Mageshwaran — Full-Stack Developer</title>
-
-  <!-- Fonts: Clean geometric sans + crisp mono -->
+  <title>My Tasks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Persistent Sidebar Navigation (Desktop) / Top Header (Mobile) -->
-  <header class="sidebar" id="site-header">
-    <a class="brand" href="#intro" aria-label="Mageshwaran — Home">
-      <svg class="brand__mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-        <path d="M5 33V7h6l9 14 9-14h6v26h-6V17l-9 13-9-13v16H5Z" fill="currentColor"/>
-      </svg>
-    </a>
-
-    <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-      <ul class="nav__list">
-        <li><a class="nav__link" href="#projects">Projects</a></li>
-        <li><a class="nav__link" href="#details">Details</a></li>
-        <li><a class="nav__link" href="#skills">Skills</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <div class="sidebar__footer">
-      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-
-      <ul class="social-rail" aria-label="Social links">
-        <li>
-          <a class="icon-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="icon-btn" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.98 1.82-2.02 3.75-2.02C21.5 8.68 22 11.1 22 14.24V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.31 1.56-2.31 3.17V21h-4V9Z"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="icon-btn" href="mailto:hello@example.com" aria-label="Send email">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-10 6L2 7"/>
-            </svg>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Mobile Menu Toggle -->
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
-  </header>
-
-  <!-- Mobile Slide-Out Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <nav aria-label="Mobile navigation">
-      <ul class="mobile-drawer__list">
-        <li><a class="mobile-drawer__link" href="#projects"><span>01</span> Projects</a></li>
-        <li><a class="mobile-drawer__link" href="#details"><span>02</span> Details</a></li>
-        <li><a class="mobile-drawer__link" href="#skills"><span>03</span> Skills</a></li>
-        <li><a class="mobile-drawer__link" href="#contact"><span>04</span> Contact</a></li>
-      </ul>
-      <div class="mobile-drawer__actions">
-        <a class="btn btn--ghost" href="https://shopbusy.wuaze.com" target="_blank" rel="noopener noreferrer">View Live Project</a>
-      </div>
-    </nav>
+  <div class="ambient-art" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+    <div class="float-ring ring-one"></div>
+    <div class="float-ring ring-two"></div>
+    <svg class="float-note note-one" viewBox="0 0 80 80">
+      <rect x="14" y="12" width="52" height="56" rx="12"/>
+      <path d="M27 28h26M27 40h26M27 52h16"/>
+      <circle cx="61" cy="17" r="9"/>
+      <path d="M57 17l3 3 6-7"/>
+    </svg>
+    <svg class="float-note note-two" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="27"/>
+      <path d="M28 41l8 8 17-18"/>
+    </svg>
   </div>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" id="intro" aria-label="Introduction">
-      <canvas class="hero__sphere" id="sphere-canvas" aria-hidden="true"></canvas>
-      <div class="hero__glow" aria-hidden="true"></div>
-
-      <div class="hero__content container">
-        <p class="hero__eyebrow" data-decode="MAGESHWARAN">MAGESHWARAN</p>
-        <h1 class="hero__title">
-          <span class="hero__role-static">Full-Stack</span>
-          <span class="hero__role-dynamic">
-            <span class="hero__plus" aria-hidden="true">+</span>
-            <span id="role-rotator" aria-live="polite">Developer</span>
-          </span>
-        </h1>
-        <p class="hero__tagline">
-          B.Sc Graduate (<strong>83%</strong>) from <strong>St. Joseph's College</strong>. I design and build fast, responsive web applications across backend APIs, databases, and clean interfaces.
-        </p>
-
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#projects">
-            <span>View Projects</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6"/>
-            </svg>
-          </a>
-          <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+  <main class="app-shell">
+    <section class="todo-card" aria-label="Task manager">
+      <header class="card-header">
+        <div>
+          <p class="eyebrow">TODAY</p>
+          <h1>My Tasks</h1>
         </div>
+        <div class="date-block" id="dateBlock"></div>
+      </header>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Add a new task</label>
+        <input id="taskInput" type="text" placeholder="What needs to be done?" autocomplete="off" maxlength="120">
+        <button type="submit" aria-label="Add task">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter active" type="button" data-filter="all" role="tab">All <span id="allCount">0</span></button>
+        <button class="filter" type="button" data-filter="active" role="tab">Active <span id="activeCount">0</span></button>
+        <button class="filter" type="button" data-filter="completed" role="tab">Completed <span id="completedCount">0</span></button>
       </div>
 
-      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">
-        <span class="scroll-cue__line"></span>
-        <span class="scroll-cue__label">Scroll</span>
-      </a>
-    </section>
+      <div class="task-list" id="taskList" aria-live="polite"></div>
 
-    <!-- Featured Projects Section (hamishw.com numbered alternating grid) -->
-    <section class="section projects" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__index">Selected Work</span>
-          <h2 id="projects-heading" class="section__title">Projects</h2>
-        </div>
-
-        <!-- Project 01: Online Shopping (Live) -->
-        <article class="project reveal">
-          <div class="project__details">
-            <div class="project__meta">
-              <span class="divider-line" aria-hidden="true"></span>
-              <span class="project__number">01</span>
-              <span class="badge badge--live">Live</span>
-            </div>
-            <h3 class="project__title">ShopBusy — Online Shopping</h3>
-            <p class="project__description">
-              A full-stack e-commerce web application built with PHP, MySQL, and XAMPP. Features product catalog browsing, shopping cart management, responsive checkout flows, and a clean storefront experience.
-            </p>
-            <ul class="tag-list" aria-label="Technologies used">
-              <li>PHP</li>
-              <li>MySQL</li>
-              <li>XAMPP</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>JavaScript</li>
-            </ul>
-            <a class="btn btn--link" href="https://shopbusy.wuaze.com" target="_blank" rel="noopener noreferrer">
-              <span>Visit live site</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9"/>
-              </svg>
-            </a>
-          </div>
-
-          <figure class="project__preview tilt-card">
-            <div class="project__frame">
-              <img src="assets/shopbusy.jpg" alt="ShopBusy online shopping web application mockup displayed on a dark laptop" loading="lazy" width="1280" height="720">
-            </div>
-            <figcaption class="sr-only">Preview of ShopBusy Online Shopping website</figcaption>
-          </figure>
-        </article>
-
-        <!-- Project 02: GamingCounter (In Progress) -->
-        <article class="project project--reverse reveal">
-          <div class="project__details">
-            <div class="project__meta">
-              <span class="divider-line" aria-hidden="true"></span>
-              <span class="project__number">02</span>
-              <span class="badge badge--wip">In Progress</span>
-            </div>
-            <h3 class="project__title">GamingCounter</h3>
-            <p class="project__description">
-              A sleek real-time gaming stats and match counter dashboard. Designed to track player scores, win/loss streaks, session timers, and match analytics with a fast, cyberpunk-inspired interface.
-            </p>
-            <ul class="tag-list" aria-label="Technologies used">
-              <li>JavaScript</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>Go</li>
-            </ul>
-            <a class="btn btn--link" href="#contact">
-              <span>Follow progress</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-              </svg>
-            </a>
-          </div>
-
-          <figure class="project__preview tilt-card">
-            <div class="project__frame">
-              <img src="assets/gamingcounter.jpg" alt="GamingCounter futuristic dark dashboard displaying player scores, timers, and match analytics" loading="lazy" width="1280" height="720">
-            </div>
-            <figcaption class="sr-only">Preview concept of GamingCounter dashboard</figcaption>
-          </figure>
-        </article>
-
-        <!-- Project 03: MapFinder (In Progress) -->
-        <article class="project reveal">
-          <div class="project__details">
-            <div class="project__meta">
-              <span class="divider-line" aria-hidden="true"></span>
-              <span class="project__number">03</span>
-              <span class="badge badge--wip">In Progress</span>
-            </div>
-            <h3 class="project__title">MapFinder</h3>
-            <p class="project__description">
-              An interactive location discovery and route-finding web app. Engineered for searching nearby places, visualizing custom route pins, and calculating distances in a responsive dark map interface.
-            </p>
-            <ul class="tag-list" aria-label="Technologies used">
-              <li>JavaScript</li>
-              <li>Python</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-            </ul>
-            <a class="btn btn--link" href="#contact">
-              <span>Follow progress</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-              </svg>
-            </a>
-          </div>
-
-          <figure class="project__preview tilt-card">
-            <div class="project__frame">
-              <img src="assets/mapfinder.jpg" alt="MapFinder interactive dark map application showing neon cyan routes and location pins" loading="lazy" width="1280" height="720">
-            </div>
-            <figcaption class="sr-only">Preview concept of MapFinder web app</figcaption>
-          </figure>
-        </article>
-
-        <!-- Project 04: Scientific Calculator (In Progress) -->
-        <article class="project project--reverse reveal">
-          <div class="project__details">
-            <div class="project__meta">
-              <span class="divider-line" aria-hidden="true"></span>
-              <span class="project__number">04</span>
-              <span class="badge badge--wip">In Progress</span>
-            </div>
-            <h3 class="project__title">Scientific Calculator</h3>
-            <p class="project__description">
-              A precision dark-mode scientific calculator web app supporting trigonometric, logarithmic, and exponential expressions alongside keyboard shortcuts, calculation history, and live function graphing.
-            </p>
-            <ul class="tag-list" aria-label="Technologies used">
-              <li>JavaScript</li>
-              <li>HTML5</li>
-              <li>CSS Grid</li>
-              <li>Python</li>
-            </ul>
-            <a class="btn btn--link" href="#contact">
-              <span>Follow progress</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-              </svg>
-            </a>
-          </div>
-
-          <figure class="project__preview tilt-card">
-            <div class="project__frame">
-              <img src="assets/calculator.jpg" alt="Scientific Calculator dark glassmorphic UI with glowing cyan accents and function graph" loading="lazy" width="1280" height="720">
-            </div>
-            <figcaption class="sr-only">Preview concept of Scientific Calculator app</figcaption>
-          </figure>
-        </article>
-      </div>
-    </section>
-
-    <!-- Details / Bio & Education Section -->
-    <section class="section details" id="details" aria-labelledby="details-heading">
-      <div class="container details__grid">
-        <div class="details__content reveal">
-          <span class="section__index">About Me</span>
-          <h2 id="details-heading" class="section__title">Hi there</h2>
-          <p class="details__text">
-            I’m <strong>Mageshwaran</strong>, a passionate <strong>Full-Stack Developer</strong> focused on building reliable, scalable, and responsive web applications from database architecture to pixel-clean interfaces.
-          </p>
-          <p class="details__text">
-            I enjoy turning practical ideas into live software — from my deployed e-commerce platform <strong>ShopBusy</strong> to upcoming tools in gaming analytics, geolocation, and mathematical computing. Always learning, shipping, and sharpening core engineering fundamentals.
-          </p>
-
-          <div class="edu-card">
-            <div class="edu-card__header">
-              <span class="edu-card__label">Education</span>
-              <span class="edu-card__score">83%</span>
-            </div>
-            <h3 class="edu-card__degree">Bachelor of Science (B.Sc)</h3>
-            <p class="edu-card__college">St. Joseph's College</p>
-          </div>
-
-          <div class="details__cta">
-            <a class="btn btn--link" href="#contact">
-              <span>Send me a message</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <aside class="details__visual reveal" aria-label="Developer summary card">
-          <div class="profile-panel">
-            <div class="profile-panel__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <small>developer.json</small>
-            </div>
-            <pre class="profile-panel__code"><code>{
-  <span class="tok-key">"name"</span>: <span class="tok-str">"Mageshwaran"</span>,
-  <span class="tok-key">"role"</span>: <span class="tok-str">"Full-Stack Developer"</span>,
-  <span class="tok-key">"education"</span>: {
-    <span class="tok-key">"degree"</span>: <span class="tok-str">"B.Sc Graduate"</span>,
-    <span class="tok-key">"college"</span>: <span class="tok-str">"St. Joseph's College"</span>,
-    <span class="tok-key">"percentage"</span>: <span class="tok-num">"83%"</span>
-  },
-  <span class="tok-key">"stack"</span>: [
-    <span class="tok-str">"PHP"</span>, <span class="tok-str">"JS"</span>, <span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>,
-    <span class="tok-str">"Python"</span>, <span class="tok-str">"Go"</span>, <span class="tok-str">"XAMPP"</span>, <span class="tok-str">"MySQL"</span>
-  ],
-  <span class="tok-key">"liveProject"</span>: <span class="tok-str">"shopbusy.wuaze.com"</span>,
-  <span class="tok-key">"status"</span>: <span class="tok-acc">"Available for opportunities"</span>
-}</code></pre>
-            <div class="profile-panel__stats">
-              <div class="stat">
-                <span class="stat__value">8+</span>
-                <span class="stat__label">Core Skills</span>
-              </div>
-              <div class="stat">
-                <span class="stat__value">4</span>
-                <span class="stat__label">Projects</span>
-              </div>
-              <div class="stat">
-                <span class="stat__value">83%</span>
-                <span class="stat__label">B.Sc Score</span>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Skills & Tech Stack Section (CSS Grid) -->
-    <section class="section skills" id="skills" aria-labelledby="skills-heading">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__index">Tech Stack</span>
-          <h2 id="skills-heading" class="section__title">Skills &amp; Tools</h2>
-        </div>
-
-        <ul class="skills-grid" aria-label="Technical skills">
-          <li class="skill-card reveal">
-            <span class="skill-card__code">01</span>
-            <div class="skill-card__icon" aria-hidden="true">PHP</div>
-            <h3 class="skill-card__name">PHP</h3>
-            <p class="skill-card__type">Backend</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">02</span>
-            <div class="skill-card__icon" aria-hidden="true">JS</div>
-            <h3 class="skill-card__name">JavaScript</h3>
-            <p class="skill-card__type">Frontend / Logic</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">03</span>
-            <div class="skill-card__icon" aria-hidden="true">&lt;/&gt;</div>
-            <h3 class="skill-card__name">HTML5</h3>
-            <p class="skill-card__type">Semantic Markup</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">04</span>
-            <div class="skill-card__icon" aria-hidden="true">{ }</div>
-            <h3 class="skill-card__name">CSS3</h3>
-            <p class="skill-card__type">Flexbox &amp; Grid</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">05</span>
-            <div class="skill-card__icon" aria-hidden="true">PY</div>
-            <h3 class="skill-card__name">Python</h3>
-            <p class="skill-card__type">Backend / Scripting</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">06</span>
-            <div class="skill-card__icon" aria-hidden="true">GO</div>
-            <h3 class="skill-card__name">Go</h3>
-            <p class="skill-card__type">Systems / APIs</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">07</span>
-            <div class="skill-card__icon" aria-hidden="true">XM</div>
-            <h3 class="skill-card__name">XAMPP</h3>
-            <p class="skill-card__type">Local Server</p>
-          </li>
-          <li class="skill-card reveal">
-            <span class="skill-card__code">08</span>
-            <div class="skill-card__icon" aria-hidden="true">SQL</div>
-            <h3 class="skill-card__name">MySQL</h3>
-            <p class="skill-card__type">Database</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact__grid">
-        <div class="contact__intro reveal">
-          <span class="section__index">Contact</span>
-          <h2 id="contact-heading" class="section__title">Say hello</h2>
-          <p class="contact__text">
-            Have a project idea, internship, or full-stack developer opportunity? Drop a message or connect with me through the links below.
-          </p>
-
-          <ul class="contact-links">
-            <li>
-              <a href="https://shopbusy.wuaze.com" target="_blank" rel="noopener noreferrer">
-                <span class="contact-links__label">Live Project</span>
-                <span class="contact-links__value">shopbusy.wuaze.com ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-links__label">GitHub</span>
-                <span class="contact-links__value">Add your profile URL ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-links__label">LinkedIn</span>
-                <span class="contact-links__value">Add your profile URL ↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:hello@example.com">
-                <span class="contact-links__label">Email</span>
-                <span class="contact-links__value">hello@example.com</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Your email</label>
-            <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or role..." required></textarea>
-          </div>
-          <button class="btn btn--primary" type="submit">
-            <span>Send message</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/>
-            </svg>
-          </button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+      <footer class="card-footer">
+        <span id="remainingText">0 tasks left</span>
+        <button type="button" id="clearCompleted">Clear completed</button>
+      </footer>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span id="year">2026</span> <strong>Mageshwaran</strong>. Crafted with Semantic HTML5, CSS Flexbox &amp; Grid.</p>
-      <a class="footer__top" href="#intro">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="script.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>
