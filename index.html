@@ -1,67 +1,176 @@
-<!DOCTYPE html>
+  <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Tasks</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient-art" aria-hidden="true">
-    <div class="orb orb-one"></div>
-    <div class="orb orb-two"></div>
-    <div class="orb orb-three"></div>
-    <div class="float-ring ring-one"></div>
-    <div class="float-ring ring-two"></div>
-    <svg class="float-note note-one" viewBox="0 0 80 80">
-      <rect x="14" y="12" width="52" height="56" rx="12"/>
-      <path d="M27 28h26M27 40h26M27 52h16"/>
-      <circle cx="61" cy="17" r="9"/>
-      <path d="M57 17l3 3 6-7"/>
-    </svg>
-    <svg class="float-note note-two" viewBox="0 0 80 80">
-      <circle cx="40" cy="40" r="27"/>
-      <path d="M28 41l8 8 17-18"/>
-    </svg>
-  </div>
-  <main class="app-shell">
-    <section class="todo-card" aria-label="Task manager">
-      <header class="card-header">
-        <div>
-          <p class="eyebrow">TODAY</p>
-          <h1>My Tasks</h1>
-        </div>
-        <div class="date-block" id="dateBlock"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find the right Orbit plan for your team. Simple, transparent pricing that scales with you."
+    />
+    <meta name="theme-color" content="#090b13" />
+    <title>Orbit — Plans that move with you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="2.5" />
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="14"
+                ry="5.5"
+                transform="rotate(-35 16 16)"
+                stroke="currentColor"
+                stroke-width="2.5"
+              />
+              <circle cx="24.8" cy="8.6" r="2.2" fill="#b9ff6a" />
+            </svg>
+          </span>
+          <span>orbit<span class="brand-period">.</span></span>
+        </a>
+        <button class="header-link demo-action" type="button" data-message="Sales contact isn’t connected in this demo yet.">
+          Talk to sales <span aria-hidden="true">↗</span>
+        </button>
       </header>
 
-      <form class="task-form" id="taskForm">
-        <label class="sr-only" for="taskInput">Add a new task</label>
-        <input id="taskInput" type="text" placeholder="What needs to be done?" autocomplete="off" maxlength="120">
-        <button type="submit" aria-label="Add task">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
-        </button>
-      </form>
+      <section class="pricing-section" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Pricing, without the guesswork</p>
+          <h1 id="page-title">Big ideas deserve<br /><span>room to grow.</span></h1>
+          <p class="intro-copy">
+            The tools to bring your best work to life. Start small, go far, and only pay for what you need.
+          </p>
 
-      <div class="filters" role="tablist" aria-label="Task filters">
-        <button class="filter active" type="button" data-filter="all" role="tab">All <span id="allCount">0</span></button>
-        <button class="filter" type="button" data-filter="active" role="tab">Active <span id="activeCount">0</span></button>
-        <button class="filter" type="button" data-filter="completed" role="tab">Completed <span id="completedCount">0</span></button>
-      </div>
+          <div class="billing-control">
+            <span class="billing-label" id="monthly-label">Monthly</span>
+            <button
+              class="billing-switch"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="monthly-label yearly-label"
+              aria-describedby="savings-note"
+            >
+              <span class="switch-thumb"></span>
+            </button>
+            <span class="billing-label" id="yearly-label">Yearly</span>
+            <span class="savings-pill" id="savings-note">Save 20%</span>
+          </div>
+        </div>
 
-      <div class="task-list" id="taskList" aria-live="polite"></div>
+        <div class="plan-grid" aria-label="Available plans">
+          <article class="plan-card">
+            <div class="card-top">
+              <div class="plan-icon starter-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 18.5 12 5l7 13.5H5Z" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M8.2 14h7.6" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+              </div>
+              <h2>Starter</h2>
+              <p class="plan-description">A fresh start for solo makers.</p>
+              <p class="price-line"><span class="currency">$</span><span class="price" data-monthly="0" data-yearly="0">0</span><span class="price-period"> / forever</span></p>
+              <p class="price-detail">No card needed. Just make stuff.</p>
+              <button class="plan-button button-quiet demo-action" type="button" data-message="Free account signup is not connected in this pricing page.">
+                Get started free <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="feature-list-wrap">
+              <p class="feature-heading">The essentials</p>
+              <ul class="feature-list">
+                <li><span class="check" aria-hidden="true">✓</span> 3 active projects</li>
+                <li><span class="check" aria-hidden="true">✓</span> 2 team members</li>
+                <li><span class="check" aria-hidden="true">✓</span> 5 GB secure storage</li>
+                <li><span class="check" aria-hidden="true">✓</span> Community support</li>
+              </ul>
+            </div>
+          </article>
 
-      <footer class="card-footer">
-        <span id="remainingText">0 tasks left</span>
-        <button type="button" id="clearCompleted">Clear completed</button>
+          <article class="plan-card plan-featured">
+            <div class="popular-ribbon">MOST POPULAR <span aria-hidden="true">✦</span></div>
+            <div class="card-top">
+              <div class="plan-icon studio-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.8 14.4 9.6 20.2 12l-5.8 2.4L12 20.2l-2.4-5.8L3.8 12l5.8-2.4L12 3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="m18.3 3.5.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z" fill="currentColor" />
+                </svg>
+              </div>
+              <h2>Studio</h2>
+              <p class="plan-description">For teams turning ideas into impact.</p>
+              <p class="price-line"><span class="currency">$</span><span class="price" data-monthly="24" data-yearly="19">24</span><span class="price-period"> / seat / month</span></p>
+              <p class="price-detail billing-detail" data-monthly="Billed monthly" data-yearly="Billed yearly at $228 per seat">Billed monthly</p>
+              <button class="plan-button button-bright demo-action" type="button" data-plan="Studio">
+                Choose Studio plan <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="feature-list-wrap">
+              <p class="feature-heading">Everything in Starter, plus</p>
+              <ul class="feature-list">
+                <li><span class="check" aria-hidden="true">✓</span> Unlimited projects</li>
+                <li><span class="check" aria-hidden="true">✓</span> Up to 20 collaborators</li>
+                <li><span class="check" aria-hidden="true">✓</span> 100 GB shared storage</li>
+                <li><span class="check" aria-hidden="true">✓</span> Smart workflows &amp; insights</li>
+                <li><span class="check" aria-hidden="true">✓</span> Priority human support</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <div class="best-value-ribbon">BEST VALUE <span aria-hidden="true">✦</span></div>
+            <div class="card-top">
+              <div class="plan-icon scale-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4.5 19.5h15M6.5 16V10m5 6V5m5 11v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  <path d="m5 7 3-3 3 3M14 6l2.5-2.5L19 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h2>Scale</h2>
+              <p class="plan-description">More power for the next big thing.</p>
+              <p class="price-line"><span class="currency">$</span><span class="price" data-monthly="59" data-yearly="47">59</span><span class="price-period"> / seat / month</span></p>
+              <p class="price-detail billing-detail" data-monthly="Billed monthly" data-yearly="Billed yearly at $564 per seat">Billed monthly</p>
+              <button class="plan-button button-quiet demo-action" type="button" data-plan="Scale">
+                Choose Scale plan <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="feature-list-wrap">
+              <p class="feature-heading">Everything in Studio, plus</p>
+              <ul class="feature-list">
+                <li><span class="check" aria-hidden="true">✓</span> Unlimited collaborators</li>
+                <li><span class="check" aria-hidden="true">✓</span> 1 TB shared storage</li>
+                <li><span class="check" aria-hidden="true">✓</span> Advanced roles &amp; permissions</li>
+                <li><span class="check" aria-hidden="true">✓</span> Custom onboarding</li>
+                <li><span class="check" aria-hidden="true">✓</span> Dedicated success partner</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="action-status" id="plan-feedback" role="status" aria-live="polite"></p>
+
+        <div class="footnote">
+          <span class="footnote-sparkle" aria-hidden="true">✳</span>
+          <p>Every plan comes with a little room for magic. <button class="demo-action" type="button" data-message="Support isn’t connected in this demo yet.">Questions? We’re all ears.</button></p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>© 2026 Orbit Studio</span>
+        <span>Made for what’s next <span class="footer-star" aria-hidden="true">✳</span></span>
       </footer>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
+    </main>
+  </body>
 </html>
